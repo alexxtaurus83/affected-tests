@@ -1,0 +1,1 @@
+{"providers":["unity-asmdef","map"],"sources":["Assets/**/*.cs"],"ignore":["**/*.md"],"tests":["Assets/Tests/**/*.cs"],"map":{"Assets/Data/**":["Game.Tests.DataTests"]},"run":{"command":"pwsh","args":["-File","run.ps1","-Fixture","{selection}"],"join":","}}

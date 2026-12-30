@@ -1,0 +1,1 @@
+{"providers":["js-imports","map"],"sources":["src/**/*.js"],"ignore":["**/*.md","docs/**"],"tests":["test/**/*.test.js"],"map":{"data/**":["test/data.test.js"],"py/**":["cmd: python -m unittest discover"]}}

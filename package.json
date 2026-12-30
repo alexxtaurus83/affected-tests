@@ -1,0 +1,13 @@
+{
+  "name": "affected-tests",
+  "version": "1.0.0",
+  "description": "Finds the tests that belong to the changed files. Unity, .NET, JavaScript and TypeScript.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "bin": { "affected-tests": "affected-tests.mjs" },
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test test/affected-tests.test.mjs"
+  }
+}

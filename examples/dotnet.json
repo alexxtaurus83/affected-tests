@@ -1,0 +1,16 @@
+{
+  "providers": ["dotnet-csproj", "map"],
+  "sources": ["src/**/*.cs"],
+  "tests": ["tests/**/*.cs"],
+  "ignore": ["**/*.md", "**/bin/**", "**/obj/**"],
+  "map": {
+    "Directory.Packages.props": ["cmd: dotnet test"]
+  },
+  "run": {
+    "command": "dotnet",
+    "args": ["test", "{project}", "--filter", "{selection}"],
+    "assemblyArgs": ["test", "{project}"],
+    "join": "|",
+    "prefix": "FullyQualifiedName~"
+  }
+}

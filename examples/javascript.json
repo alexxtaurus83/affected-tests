@@ -1,0 +1,14 @@
+{
+  "providers": ["js-imports", "map"],
+  "sources": ["src/**/*.{js,ts}"],
+  "tests": ["test/**/*.test.{js,ts}"],
+  "ignore": ["**/*.md"],
+  "map": {
+    "package.json": ["cmd: npm test"]
+  },
+  "run": {
+    "command": "node",
+    "args": ["--test", "{selection}"],
+    "separate": true
+  }
+}

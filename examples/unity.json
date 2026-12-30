@@ -1,0 +1,16 @@
+{
+  "providers": ["unity-asmdef", "map"],
+  "sources": ["Assets/Scripts/**/*.cs"],
+  "tests": ["Assets/Tests/**/*.cs"],
+  "ignore": ["**/*.md", "**/*.meta"],
+  "map": {
+    "Assets/Fonts/**": ["Game.Tests.FontCoverageTests"],
+    "Assets/Data/levels.json": ["Game.Tests.LevelTests"]
+  },
+  "run": {
+    "command": "Unity",
+    "args": ["-batchmode", "-projectPath", ".", "-runTests", "-testPlatform", "EditMode", "-testFilter", "{selection}"],
+    "assemblyArgs": ["-batchmode", "-projectPath", ".", "-runTests", "-testPlatform", "EditMode", "-assemblyNames", "{selection}"],
+    "join": ";"
+  }
+}

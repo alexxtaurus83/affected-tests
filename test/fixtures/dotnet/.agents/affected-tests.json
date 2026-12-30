@@ -1,0 +1,1 @@
+{"providers":["dotnet-csproj"],"sources":["src/**/*.cs"],"ignore":[],"tests":["tests/**/*.cs"],"run":{"command":"dotnet","args":["test","{project}","--filter","{selection}"],"join":"|","prefix":"FullyQualifiedName~"}}

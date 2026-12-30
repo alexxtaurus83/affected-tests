@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "affected-tests configuration (.agents/affected-tests.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "providers": {
+      "type": "array",
+      "items": { "enum": ["unity-asmdef", "dotnet-csproj", "js-imports", "map"] },
+      "description": "How to get from a changed file to tests. All of them are asked, the results are merged."
+    },
+    "sources": { "type": "array", "items": { "type": "string" }, "description": "Globs of the code. A changed file from here must reach a test, or the script exits with 1." },
+    "tests": { "type": "array", "items": { "type": "string" }, "description": "Globs of the test files." },
+    "ignore": { "type": "array", "items": { "type": "string" }, "description": "Globs of files that never need a test." },
+    "map": {
+      "type": "object",
+      "description": "Glob of a file -> tests, for links the code does not show (data, pictures, scripts). A target that starts with 'cmd: ' is a complete command.",
+      "additionalProperties": { "type": "array", "items": { "type": "string" } }
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["command", "args"],
+      "description": "How to run the selected tests.",
+      "properties": {
+        "command": { "type": "string" },
+        "args": { "type": "array", "items": { "type": "string" }, "description": "{selection} is replaced by the tests, {project} by the test project." },
+        "assemblyArgs": { "type": "array", "items": { "type": "string" }, "description": "Used instead of args when a whole test assembly is selected." },
+        "separate": { "type": "boolean", "default": false, "description": "Pass every test as its own argument in place of {selection}." },
+        "join": { "type": "string", "default": ",", "description": "Text between two tests." },
+        "prefix": { "type": "string", "description": "Text before each test." }
+      }
+    }
+  }
+}
